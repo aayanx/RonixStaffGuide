@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ronix — Staff Guidelines</title>
+<script src="https://app.dante-ai.com/dante-helper.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111113;
+    --surface2: #18181b;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --text: #e4e4e7;
+    --muted: #71717a;
+    --muted2: #52525b;
+
+    --warn-color: #f59e0b;
+    --warn-bg: rgba(245,158,11,0.08);
+    --warn-border: rgba(245,158,11,0.2);
+
+    --mute30-color: #8b5cf6;
+    --mute30-bg: rgba(139,92,246,0.08);
+    --mute30-border: rgba(139,92,246,0.2);
+
+    --mute1h-color: #3b82f6;
+    --mute1h-bg: rgba(59,130,246,0.08);
+    --mute1h-border: rgba(59,130,246,0.2);
+
+    --mute1d-color: #06b6d4;
+    --mute1d-bg: rgba(6,182,212,0.08);
+    --mute1d-border: rgba(6,182,212,0.2);
+
+    --kick-color: #f97316;
+    --kick-bg: rgba(249,115,22,0.08);
+    --kick-border: rgba(249,115,22,0.2);
+
+    --ban-color: #ef4444;
+    --ban-bg: rgba(239,68,68,0.08);
+    --ban-border: rgba(239,68,68,0.2);
+
+    --escalation-color: #10b981;
+    --escalation-bg: rgba(16,185,129,0.08);
+    --escalation-border: rgba(16,185,129,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Landing Screen ─── */
+  #landing {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: var(--bg);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  #landing.hidden { opacity: 0; transform: translateY(-20px); pointer-events: none; }
+
+  .landing-badge {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--border); border-radius: 100px;
+    padding: 5px 14px; margin-bottom: 32px;
+  }
+
+  .landing-title {
+    font-size: clamp(48px, 8vw, 96px); font-weight: 800;
+    letter-spacing: -0.04em; line-height: 1;
+    background: linear-gradient(135deg, #fff 0%, #71717a 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-align: center; margin-bottom: 16px;
+  }
+
+  .landing-sub {
+    font-size: 16px; color: var(--muted); margin-bottom: 48px; text-align: center;
+  }
+
+  .enter-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #000;
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+    padding: 12px 28px; border-radius: 100px; border: none; cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    letter-spacing: -0.01em;
+  }
+  .enter-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,255,255,0.12); }
+  .enter-btn:active { transform: translateY(0); }
+  .enter-btn svg { transition: transform 0.2s ease; }
+  .enter-btn:hover svg { transform: translateX(3px); }
+
+  .landing-grid {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0.4;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  /* ─── Main App ─── */
+  #app { display: none; }
+  #app.visible { display: block; }
+
+  /* ─── Header ─── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,11,0.85); backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 24px;
+    height: 60px; display: flex; align-items: center; gap: 16px;
+  }
+  .header-logo {
+    font-size: 16px; font-weight: 700; letter-spacing: -0.02em;
+    color: #fff; white-space: nowrap;
+  }
+  .header-logo span { color: var(--muted); font-weight: 400; }
+
+  .search-wrap {
+    flex: 1; max-width: 480px; position: relative;
+  }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--muted2); pointer-events: none;
+    display: flex; align-items: center;
+  }
+  #searchInput {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 12px 9px 36px;
+    color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #searchInput::placeholder { color: var(--muted2); }
+  #searchInput:focus { border-color: var(--border-hover); box-shadow: 0 0 0 3px rgba(255,255,255,0.04); }
+
+  .search-results {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    display: none; z-index: 200;
+    max-height: 380px; overflow-y: auto;
+  }
+  .search-results.open { display: block; animation: fadeIn 0.15s ease; }
+  .search-result-item {
+    padding: 12px 16px; cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s ease;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .search-result-item:last-child { border-bottom: none; }
+  .search-result-item:hover { background: var(--surface2); }
+  .search-result-icon {
+    width: 28px; height: 28px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0; margin-top: 1px;
+  }
+  .search-result-content { flex: 1; min-width: 0; }
+  .search-result-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .search-result-meta { font-size: 11px; color: var(--muted); }
+  .search-result-snippet { font-size: 12px; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-empty { padding: 20px 16px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  .header-nav { display: flex; gap: 4px; margin-left: auto; }
+  .nav-pill {
+    font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 100px;
+    border: 1px solid transparent; color: var(--muted); cursor: pointer;
+    transition: all 0.15s ease; white-space: nowrap; text-decoration: none;
+    display: inline-flex; align-items: center;
+  }
+  .nav-pill:hover { color: var(--text); border-color: var(--border); }
+  .nav-pill.active { color: #fff; background: var(--surface2); border-color: var(--border); }
+
+  /* ─── Page Layout ─── */
+  .page {
+    max-width: 1100px; margin: 0 auto;
+    padding: 60px 24px 120px;
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    text-align: center; padding: 80px 0 64px;
+    border-bottom: 1px solid var(--border); margin-bottom: 72px;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px;
+  }
+  .hero-title {
+    font-size: clamp(36px, 5vw, 60px); font-weight: 800; letter-spacing: -0.04em;
+    line-height: 1.05; color: #fff; margin-bottom: 16px;
+  }
+  .hero-desc { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+  /* ─── Category Pills ─── */
+  .cat-nav {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 56px;
+    animation: slideUp 0.5s ease both; animation-delay: 0.1s;
+  }
+  .cat-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 500; padding: 7px 14px;
+    border-radius: 100px; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.2s ease; text-decoration: none; color: var(--text);
+    background: var(--surface);
+  }
+  .cat-pill:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+  .cat-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ─── Section ─── */
+  .section { margin-bottom: 80px; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 32px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.03em; border: 1px solid;
+  }
+  .section-title {
+    font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #fff;
+  }
+  .section-count {
+    margin-left: auto; font-size: 12px; color: var(--muted);
+    background: var(--surface2); border: 1px solid var(--border);
+    padding: 3px 10px; border-radius: 100px;
+  }
+
+  /* ─── Rule Card ─── */
+  .rules-grid {
+    display: grid; gap: 12px;
+  }
+
+  .rule-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: default;
+    opacity: 0; transform: translateY(16px);
+  }
+  .rule-card.visible {
+    animation: cardIn 0.4s ease forwards;
+  }
+  .rule-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .rule-card-top {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 20px 20px 16px;
+  }
+  .rule-emoji {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0; margin-top: 1px;
+  }
+  .rule-main { flex: 1; min-width: 0; }
+  .rule-action-tag {
+    display: inline-flex; align-items: center;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 5px; margin-bottom: 8px; border: 1px solid;
+  }
+  .rule-title {
+    font-size: 15px; font-weight: 600; color: #fff;
+    line-height: 1.4; letter-spacing: -0.01em;
+  }
+  .rule-note {
+    margin: 0 20px 0; padding: 12px 16px;
+    background: rgba(255,255,255,0.02); border-radius: 8px;
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+    border-left: 2px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  /* ─── Highlight when found via search ─── */
+  .rule-card.highlight {
+    border-color: rgba(255,255,255,0.3) !important;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.06), 0 8px 40px rgba(0,0,0,0.4) !important;
+  }
+
+  /* ─── Escalation table ─── */
+  .escalation-table {
+    width: 100%; border-collapse: collapse;
+  }
+  .escalation-table th {
+    text-align: left; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); padding: 0 16px 12px;
+  }
+  .escalation-table td {
+    padding: 14px 16px; font-size: 13px; color: var(--text);
+    border-top: 1px solid var(--border); vertical-align: top;
+    line-height: 1.5;
+  }
+  .escalation-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .esc-rule { font-weight: 500; color: #fff; }
+  .esc-count { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .esc-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 5px; border: 1px solid;
+  }
+
+  /* ─── Tone of Voice ─── */
+  .tov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .tov-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px;
+    opacity: 0; transform: translateY(16px);
+  }
+  .tov-card.visible { animation: cardIn 0.4s ease forwards; }
+  .tov-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .tov-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+  /* ─── Color mapping ─── */
+  .warn .rule-emoji, .warn .rule-action-tag { background: var(--warn-bg); color: var(--warn-color); border-color: var(--warn-border); }
+  .warn .section-badge { background: var(--warn-bg); color: var(--warn-color); border-color: var(--warn-border); }
+  .warn .cat-dot { background: var(--warn-color); }
+
+  .mute30 .rule-emoji, .mute30 .rule-action-tag { background: var(--mute30-bg); color: var(--mute30-color); border-color: var(--mute30-border); }
+  .mute30 .section-badge { background: var(--mute30-bg); color: var(--mute30-color); border-color: var(--mute30-border); }
+  .mute30 .cat-dot { background: var(--mute30-color); }
+
+  .mute1h .rule-emoji, .mute1h .rule-action-tag { background: var(--mute1h-bg); color: var(--mute1h-color); border-color: var(--mute1h-border); }
+  .mute1h .section-badge { background: var(--mute1h-bg); color: var(--mute1h-color); border-color: var(--mute1h-border); }
+  .mute1h .cat-dot { background: var(--mute1h-color); }
+
+  .mute1d .rule-emoji, .mute1d .rule-action-tag { background: var(--mute1d-bg); color: var(--mute1d-color); border-color: var(--mute1d-border); }
+  .mute1d .section-badge { background: var(--mute1d-bg); color: var(--mute1d-color); border-color: var(--mute1d-border); }
+  .mute1d .cat-dot { background: var(--mute1d-color); }
+
+  .kick .rule-emoji, .kick .rule-action-tag { background: var(--kick-bg); color: var(--kick-color); border-color: var(--kick-border); }
+  .kick .section-badge { background: var(--kick-bg); color: var(--kick-color); border-color: var(--kick-border); }
+  .kick .cat-dot { background: var(--kick-color); }
+
+  .ban .rule-emoji, .ban .rule-action-tag { background: var(--ban-bg); color: var(--ban-color); border-color: var(--ban-border); }
+  .ban .section-badge { background: var(--ban-bg); color: var(--ban-color); border-color: var(--ban-border); }
+  .ban .cat-dot { background: var(--ban-color); }
+
+  .escalation .rule-emoji, .escalation .rule-action-tag { background: var(--escalation-bg); color: var(--escalation-color); border-color: var(--escalation-border); }
+  .escalation .section-badge { background: var(--escalation-bg); color: var(--escalation-color); border-color: var(--escalation-border); }
+  .escalation .cat-dot { background: var(--escalation-color); }
+
+  /* ─── Animations ─── */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+  /* Stagger delays */
+  .rule-card:nth-child(1) { animation-delay: 0.0s; }
+  .rule-card:nth-child(2) { animation-delay: 0.04s; }
+  .rule-card:nth-child(3) { animation-delay: 0.08s; }
+  .rule-card:nth-child(4) { animation-delay: 0.12s; }
+  .rule-card:nth-child(5) { animation-delay: 0.16s; }
+  .rule-card:nth-child(6) { animation-delay: 0.20s; }
+  .rule-card:nth-child(7) { animation-delay: 0.24s; }
+  .rule-card:nth-child(8) { animation-delay: 0.28s; }
+  .rule-card:nth-child(9) { animation-delay: 0.32s; }
+  .rule-card:nth-child(10) { animation-delay: 0.36s; }
+
+  /* ─── Footer ─── */
+  .footer {
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 13px; color: var(--muted2);
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 4px; }
+
+  /* overlay removed — outside-click handled in JS */
+
+  /* ─── No search results ─── */
+  .no-results {
+    text-align: center; padding: 80px 24px; color: var(--muted);
+    font-size: 15px; display: none;
+  }
+  .no-results.visible { display: block; }
+
+  @media (max-width: 640px) {
+    .header-nav { display: none; }
+    .hero { padding: 48px 0 40px; }
+    .page { padding: 40px 16px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Landing ─── -->
+<div id="landing">
+  <div class="landing-grid"></div>
+  <div class="landing-badge">Ronix Community</div>
+  <div class="landing-title">Staff Guidelines</div>
+  <div class="landing-sub">Moderation reference for the Ronix staff team.</div>
+  <button class="enter-btn" onclick="enterApp()">
+    Enter Guidelines
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+    </svg>
+  </button>
+</div>
+
+<!-- ─── Main App ─── -->
+<div id="app">
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">Ronix <span>Staff</span></div>
+
+      <div class="search-wrap">
+        <div class="search-icon">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+        <input id="searchInput" type="text" placeholder="Search rules, actions…" autocomplete="off" spellcheck="false" />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <nav class="header-nav">
+        <a class="nav-pill" href="#warn">Warn</a>
+        <a class="nav-pill" href="#mute30">30m Mute</a>
+        <a class="nav-pill" href="#mute1h">1–24h Mute</a>
+        <a class="nav-pill" href="#mute1d">1d+ Mute</a>
+        <a class="nav-pill" href="#kick">Kick</a>
+        <a class="nav-pill" href="#ban">Ban</a>
+        <a class="nav-pill" href="#escalation">Escalation</a>
+        <a class="nav-pill" href="#ai-assistant" style="color:#a78bfa;border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.06);">✦ AI Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-eyebrow">Member Rules & Enforcement</div>
+      <h1 class="hero-title">Moderation Reference</h1>
+      <p class="hero-desc">Complete moderation standards and enforcement guidelines for the Ronix staff team.</p>
+    </div>
+
+    <!-- Category nav -->
+    <div class="cat-nav">
+      <a class="cat-pill warn" href="#warn"><span class="cat-dot" style="background:var(--warn-color)"></span>Warnings</a>
+      <a class="cat-pill mute30" href="#mute30"><span class="cat-dot" style="background:var(--mute30-color)"></span>30-Min Mute</a>
+      <a class="cat-pill mute1h" href="#mute1h"><span class="cat-dot" style="background:var(--mute1h-color)"></span>1–24h Mute</a>
+      <a class="cat-pill mute1d" href="#mute1d"><span class="cat-dot" style="background:var(--mute1d-color)"></span>1d+ Mute</a>
+      <a class="cat-pill kick" href="#kick"><span class="cat-dot" style="background:var(--kick-color)"></span>Kick</a>
+      <a class="cat-pill ban" href="#ban"><span class="cat-dot" style="background:var(--ban-color)"></span>Ban</a>
+      <a class="cat-pill escalation" href="#escalation"><span class="cat-dot" style="background:var(--escalation-color)"></span>Escalation</a>
+      <a class="cat-pill" href="#tov"><span class="cat-dot" style="background:var(--muted)"></span>Tone of Voice</a>
+      <a class="cat-pill" href="#ai-assistant" style="border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.06);color:#a78bfa;"><span class="cat-dot" style="background:#a78bfa"></span>AI Assistant</a>
+    </div>
+
+    <div class="no-results" id="noResults">No rules found for that search.</div>
+
+    <!-- ══════════ WARN ══════════ -->
+    <section class="section warn" id="warn">
+      <div class="section-header">
+        <div class="section-badge warn">⚠ Warning</div>
+        <h2 class="section-title">Warnings</h2>
+        <span class="section-count">3 rules</span>
+      </div>
+      <div class="rules-grid">
+
+        <div class="rule-card warn" data-keywords="mention unlisted utilities executor utility automod filter partnered hydrogen jjsploit warn">
+          <div class="rule-card-top">
+            <div class="rule-emoji warn">⚠</div>
+            <div class="rule-main">
+              <span class="rule-action-tag warn">WARN</span>
+              <div class="rule-title">Mentioning unlisted utilities — any executor or utility not flagged by AutoMod and not in the AutoMod filter list.</div>
+            </div>
+          </div>
+          <div class="rule-note">Partnered utilities such as <code style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;font-size:12px;">Hydrogen</code> and <code style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;font-size:12px;">JJSploit</code> are exempt from this rule. If you are unsure whether a utility is partnered, check with a senior staff member before acting. This warning serves as the first point of contact to educate the user about what is and isn't allowed.</div>
+        </div>
+
+        <div class="rule-card warn" data-keywords="pinging staff no valid reason mentioning tagging urgent issue moderation warn ping">
+          <div class="rule-card-top">
+            <div class="rule-emoji warn">⚠</div>
+            <div class="rule-main">
+              <span class="rule-action-tag warn">WARN</span>
+              <div class="rule-title">Pinging staff for no valid reason — unnecessarily mentioning or tagging staff members when there is no urgent issue or moderation need.</div>
+            </div>
+          </div>
+          <div class="rule-note">Staff pings should only be used for active rule violations, urgent server issues, or when explicitly instructed to. Casual questions, general chat, or "just checking" pings are not acceptable. Members should use the appropriate support channels or open a ticket instead.</div>
+        </div>
+
+        <div class="rule-card warn" data-keywords="begging roles ranks access permissions beta privileges merit contribution warn">
+          <div class="rule-card-top">
+            <div class="rule-emoji warn">⚠</div>
+            <div class="rule-main">
+              <span class="rule-action-tag warn">WARN</span>
+              <div class="rule-title">Begging for roles, ranks, or access — repeatedly asking staff or administrators for roles, permissions, beta access, or any special privileges.</div>
+            </div>
+          </div>
+          <div class="rule-note">Roles are assigned based on merit, contribution, and internal decisions. Asking once politely is acceptable, but persistent or repeated requests will be warned. This includes begging in DMs, public chats, or through other members.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ 30m MUTE ══════════ -->
+    <section class="section mute30" id="mute30">
+      <div class="section-header">
+        <div class="section-badge mute30">🔇 30-Minute Mute</div>
+        <h2 class="section-title">30-Minute Mute</h2>
+        <span class="section-count">6 rules</span>
+      </div>
+      <div class="rules-grid">
+
+        <div class="rule-card mute30" data-keywords="breaking bypassing automod harmful words executor names dm script gift update inject 30m mute bypass filter">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute30">🔇</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute30">30M MUTE</span>
+              <div class="rule-title">Breaking or bypassing AutoMod — includes all harmful words and other executor names. Do not mute for simple bypasses like DM, script, gift, update. Only for words like executor, inject, and all AutoMod-listed executor names.</div>
+            </div>
+          </div>
+          <div class="rule-note">Use judgment here — the intent matters. If someone is clearly trying to circumvent the filter to say something prohibited, that's a mute. Accidental triggers or benign context should be handled with a warning first. Always screenshot the bypass for logging purposes.</div>
+        </div>
+
+        <div class="rule-card mute30" data-keywords="flooding messages 8 lines mobile 4 lines pc 6 lines text ascii art 30m mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute30">🔇</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute30">30M MUTE</span>
+              <div class="rule-title">Flooding messages — anything exceeding 8 lines on mobile, 4 lines on PC, or 6 lines if using separate lines.</div>
+            </div>
+          </div>
+          <div class="rule-note">This includes pasting large blocks of text, ASCII art, or repeated characters that disrupt the flow of conversation. If a member needs to share a large block of text, advise them to use a pastebin or code block. Single offenses with no prior history may warrant a verbal warning first.</div>
+        </div>
+
+        <div class="rule-card mute30" data-keywords="spamming 5 messages 10 seconds 3 messages 5 seconds rapid repeated emoji reaction ghost-pinging 30m mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute30">🔇</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute30">30M MUTE</span>
+              <div class="rule-title">Spamming — sending 5 messages / 10 seconds or 3 messages / 5 seconds.</div>
+            </div>
+          </div>
+          <div class="rule-note">This covers rapid-fire messaging, repeated identical messages, emoji spam, reaction spam, and ghost-pinging multiple users. Bot commands sent rapidly in the wrong channel also count. Check message timestamps to confirm the rate before issuing a mute.</div>
+        </div>
+
+        <div class="rule-card mute30" data-keywords="disrespectful behavior members insults harmful language targeted mockery harassment verbal 30m mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute30">🔇</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute30">30M MUTE</span>
+              <div class="rule-title">Disrespectful behavior toward members — including insults, harmful language, targeted mockery, passive-aggressive hostility, or any form of verbal harassment directed at another member.</div>
+            </div>
+          </div>
+          <div class="rule-note">Context matters. Friendly banter between users who clearly know each other is not the same as directed hostility. However, if any party expresses discomfort, it immediately becomes a moderation issue. When in doubt, warn first and mute on the second offense.</div>
+        </div>
+
+        <div class="rule-card mute30" data-keywords="self-bots automated accounts auto-typers macro scripts user automation 30m mute selfbot">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute30">🔇</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute30">30M MUTE</span>
+              <div class="rule-title">Using self-bots or automated user accounts — any use of self-bots, auto-typers, macro scripts, or user-account automation tools in the server.</div>
+            </div>
+          </div>
+          <div class="rule-note">Self-bots violate Discord's Terms of Service and are not tolerated in Ronix. This includes auto-responders, message schedulers run through user tokens, and any script that acts on behalf of a user account. Verified bot accounts authorized by staff are exempt.</div>
+        </div>
+
+        <div class="rule-card mute30" data-keywords="repeatedly asking answered questions faq pinned messages answered staff 30m mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute30">🔇</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute30">30M MUTE</span>
+              <div class="rule-title">Repeatedly asking answered questions — continuing to ask the same question that has already been clearly answered by staff or other members, or that is covered in FAQs or pinned messages.</div>
+            </div>
+          </div>
+          <div class="rule-note">Before muting, ensure the answer was actually given clearly and is accessible. Point the user to the answer first. Only mute if they persist after being directed. This rule exists to prevent deliberate disruption, not to punish genuine confusion.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ 1–24h MUTE ══════════ -->
+    <section class="section mute1h" id="mute1h">
+      <div class="section-header">
+        <div class="section-badge mute1h">🔕 1–24 Hour Mute</div>
+        <h2 class="section-title">1–24 Hour Mute</h2>
+        <span class="section-count">5 rules</span>
+      </div>
+      <div class="rules-grid">
+
+        <div class="rule-card mute1h" data-keywords="disrespectful behavior staff insults undermining authority mocking moderation antagonizing 1h mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1h">🔕</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1h">1H MUTE</span>
+              <div class="rule-title">Disrespectful behavior toward staff — includes direct insults, undermining staff authority in public channels, mocking moderation decisions, or deliberately antagonizing moderators.</div>
+            </div>
+          </div>
+          <div class="rule-note">Staff members deserve respect while performing their duties. Disagreement with a decision is fine and can be discussed civilly, but personal attacks, name-calling, or publicly challenging a moderator's authority crosses the line. Escalate to a senior moderator if the user continues.</div>
+        </div>
+
+        <div class="rule-card mute1h" data-keywords="nsfw text messages sexually suggestive explicit joking trolling innuendo copypasta roleplay ascii 3h mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1h">🔕</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1h">3H MUTE</span>
+              <div class="rule-title">Unserious NSFW text or messages — sending sexually suggestive or explicit text in a joking, trolling, or non-serious manner in any channel.</div>
+            </div>
+          </div>
+          <div class="rule-note">This includes sexual innuendos, copypastas with explicit content, "joke" explicit messages, suggestive roleplay, and ASCII NSFW art. Even if the user claims it was a joke, the content itself is what matters. If the content is serious or graphic, escalate to a ban under the NSFW media rule.</div>
+        </div>
+
+        <div class="rule-card mute1h" data-keywords="discussion politics political debates opinions charged elections figures legislation social 3h mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1h">🔕</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1h">3H MUTE</span>
+              <div class="rule-title">Discussion of politics — engaging in political debates, sharing political opinions, or posting politically charged content in public chats.</div>
+            </div>
+          </div>
+          <div class="rule-note">Ronix is a community centered around its product, not politics. Political discussions inevitably lead to arguments and division. This includes commentary on elections, political figures, legislation, and politically motivated social issues.</div>
+        </div>
+
+        <div class="rule-card mute1h" data-keywords="obvious ragebait provocative inflammatory controversial upset provoke angry reactions hot takes 3h mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1h">🔕</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1h">3H MUTE</span>
+              <div class="rule-title">Obvious ragebait — intentionally posting provocative, inflammatory, or controversial content designed to upset other members and provoke angry reactions.</div>
+            </div>
+          </div>
+          <div class="rule-note">Look for patterns: users who consistently post hot takes, respond to anger with smugness, or steer conversations toward conflict. A single edgy message may warrant a warning, but a clear pattern of provocation should be muted. Document examples when escalating.</div>
+        </div>
+
+        <div class="rule-card mute1h" data-keywords="misleading information false claims unverified rumors manipulated content fake changelogs leaks 3h mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1h">🔕</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1h">3H MUTE</span>
+              <div class="rule-title">Posting misleading information — sharing false claims, unverified rumors, or manipulated content about Ronix features, updates, or policies that could confuse members.</div>
+            </div>
+          </div>
+          <div class="rule-note">This differs from the ban-level misinformation rule — this covers non-malicious but careless sharing of wrong info. Examples include fake changelogs, unofficial "leaks," or misquoting staff. If the user is deliberately spreading harmful misinformation, escalate to a ban.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ 1d+ MUTE ══════════ -->
+    <section class="section mute1d" id="mute1d">
+      <div class="section-header">
+        <div class="section-badge mute1d">⛔ 1 Day+ Mute</div>
+        <h2 class="section-title">1 Day & Longer</h2>
+        <span class="section-count">5 rules</span>
+      </div>
+      <div class="rules-grid">
+
+        <div class="rule-card mute1d" data-keywords="racism sexism slurs derogatory remarks hateful speech race ethnicity gender 1d mute discrimination">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1d">⛔</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1d">1D MUTE</span>
+              <div class="rule-title">Racism or sexism — any discriminatory language, slurs (excluding hard-R which is a ban), derogatory remarks, or hateful speech directed at any race, ethnicity, gender, or protected group.</div>
+            </div>
+          </div>
+          <div class="rule-note">Zero tolerance for discrimination. This includes "ironic" or "edgy" racism/sexism, stereotyping, dog-whistles, and coded language. Context is considered but does not excuse discriminatory content. If especially severe, escalate to a longer mute or ban.</div>
+        </div>
+
+        <div class="rule-card mute1d" data-keywords="sharing non-malicious external scripts third-party partnered scripts 1d mute promotion">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1d">⛔</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1d">1D MUTE</span>
+              <div class="rule-title">Sharing non-malicious external scripts — posting or promoting trusted third-party scripts that are not partnered with Ronix.</div>
+            </div>
+          </div>
+          <div class="rule-note">Even if a script is safe, we only allow promotion of partnered scripts. This protects our community from potential security risks and maintains the integrity of our partner program. Direct users to apply through official channels if they want their script partnered.</div>
+        </div>
+
+        <div class="rule-card mute1d" data-keywords="n word slur text bypasses images unicode leetspeak circumvention 3d mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1d">⛔</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1d">3D MUTE</span>
+              <div class="rule-title">Usage of the N word — using the standard version of this slur via text bypasses, images, Unicode tricks, leetspeak, or any other method of circumvention.</div>
+            </div>
+          </div>
+          <div class="rule-note">All forms of this slur are taken seriously. AutoMod catches most variations, but creative bypasses are manually enforced. This includes embedding the word in images, using zero-width characters, or spelling it out across multiple messages. Screenshot all evidence for the mod log.</div>
+        </div>
+
+        <div class="rule-card mute1d" data-keywords="self-promotion advertising tiktok youtube twitch twitter discord servers external channels 3d mute">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1d">⛔</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1d">3D MUTE</span>
+              <div class="rule-title">Self-promotion — advertising personal TikTok, YouTube, Twitch, Twitter/X, Discord servers, or any other external channels without explicit permission from staff.</div>
+            </div>
+          </div>
+          <div class="rule-note">This includes subtle self-promotion like "check my bio," dropping links in casual conversation, or using status/username to advertise. Ronix partner promotions and staff-approved sharing are exempt.</div>
+        </div>
+
+        <div class="rule-card mute1d" data-keywords="purchase sell accounts services data buy trade broker in-game items commodities 3d mute trading">
+          <div class="rule-card-top">
+            <div class="rule-emoji mute1d">⛔</div>
+            <div class="rule-main">
+              <span class="rule-action-tag mute1d">3D MUTE</span>
+              <div class="rule-title">Attempting to purchase or sell accounts, services, or data — any attempt to buy, sell, trade, or broker accounts, in-game items, services, personal data, or any other commodity within the server.</div>
+            </div>
+          </div>
+          <div class="rule-note">This includes "WTB/WTS" posts, offering services for payment, soliciting account sales, or acting as a middleman for transactions. This activity poses security risks and often involves scams. Repeat offenses should be escalated to a ban. Report suspected scam operations to senior staff.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ KICK ══════════ -->
+    <section class="section kick" id="kick">
+      <div class="section-header">
+        <div class="section-badge kick">👢 Kick</div>
+        <h2 class="section-title">Kick</h2>
+        <span class="section-count">3 rules</span>
+      </div>
+      <div class="rules-grid">
+
+        <div class="rule-card kick" data-keywords="compromised accounts hacked hijacked unauthorized dm spam phishing links erratic behavior kick">
+          <div class="rule-card-top">
+            <div class="rule-emoji kick">👢</div>
+            <div class="rule-main">
+              <span class="rule-action-tag kick">KICK</span>
+              <div class="rule-title">Compromised accounts — accounts that show signs of being hacked, hijacked, or controlled by unauthorized parties, including mass DM spam, phishing links, or sudden erratic behavior inconsistent with the user's history.</div>
+            </div>
+          </div>
+          <div class="rule-note">Before kicking, check the account's recent activity and message history. Kick rather than ban so the legitimate owner can rejoin after securing their account. Notify the user via another channel if possible.</div>
+        </div>
+
+        <div class="rule-card kick" data-keywords="inappropriate usernames profiles offensive nsfw discriminatory avatars banners kick">
+          <div class="rule-card-top">
+            <div class="rule-emoji kick">👢</div>
+            <div class="rule-main">
+              <span class="rule-action-tag kick">KICK</span>
+              <div class="rule-title">Inappropriate usernames or profiles — accounts with offensive, NSFW, discriminatory, or otherwise inappropriate usernames, avatars, banners, or About Me sections that are actively chatting in public channels.</div>
+            </div>
+          </div>
+          <div class="rule-note">Does not include server nicknames (those can be changed by staff). If the user's global profile is inappropriate, kick them with a message explaining why. They can rejoin after fixing their profile. If extremely graphic, escalate to a ban.</div>
+        </div>
+
+        <div class="rule-card kick" data-keywords="suspected bot raid accounts newly created bot-like behavior coordinated suspicious default avatars kick">
+          <div class="rule-card-top">
+            <div class="rule-emoji kick">👢</div>
+            <div class="rule-main">
+              <span class="rule-action-tag kick">KICK</span>
+              <div class="rule-title">Suspected bot or raid accounts — newly created accounts that exhibit bot-like behavior, appear to be part of a coordinated raid, or have suspicious creation dates and join patterns.</div>
+            </div>
+          </div>
+          <div class="rule-note">Look for patterns: multiple accounts joining within seconds, identical or sequential usernames, default avatars, and immediate spam. Coordinate with other staff during active raids. If confirmed as part of a raid, escalate to ban.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ BAN ══════════ -->
+    <section class="section ban" id="ban">
+      <div class="section-header">
+        <div class="section-badge ban">🚫 Ban</div>
+        <h2 class="section-title">Ban</h2>
+        <span class="section-count">9 rules</span>
+      </div>
+      <div class="rules-grid">
+
+        <div class="rule-card ban" data-keywords="hard r slur n word hard-r variant typed bypassed images audio video instant non-negotiable ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">INSTANT BAN</span>
+              <div class="rule-title">Hard R slur — usage of the hard-R variant of the N word in any form — typed, bypassed, in images, audio, video, or any other medium.</div>
+            </div>
+          </div>
+          <div class="rule-note">This is an instant, non-negotiable ban with no warnings required. The hard-R variant is never acceptable regardless of context, intent, or claimed identity. Capture evidence before banning. There is no appeal process for this rule.</div>
+        </div>
+
+        <div class="rule-card ban" data-keywords="nsfw gore content sexually explicit images videos gifs stickers graphic violence ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">BAN</span>
+              <div class="rule-title">NSFW or gore content — posting any sexually explicit images, videos, GIFs, stickers, or graphic violence/gore content anywhere in the server.</div>
+            </div>
+          </div>
+          <div class="rule-note">This includes realistic NSFW art, pornographic content, graphic injury/death images, animal abuse content, and any media designed to shock or disturb. Links to NSFW sites also count. Delete the content immediately, ban the user, and report to Discord Trust & Safety if the content involves minors.</div>
+        </div>
+
+        <div class="rule-card ban" data-keywords="alternate accounts secondary alt evade bans mutes moderation written visual proof ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">BAN</span>
+              <div class="rule-title">Alternate accounts — using secondary or alternate Discord accounts to evade bans, mutes, or other moderation actions, with written or visual proof confirming the alt.</div>
+            </div>
+          </div>
+          <div class="rule-note">Evidence can include: the user admitting to the alt, matching IP data (if available), identical behavior patterns, or screenshots of the user linking accounts. Circumstantial evidence alone is insufficient — you need concrete proof. Ban all identified alt accounts.</div>
+        </div>
+
+        <div class="rule-card ban" data-keywords="misinformation ronix malware viruses rats token loggers malicious code fabricated evidence ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">BAN</span>
+              <div class="rule-title">Misinformation about Ronix — deliberately spreading false claims that Ronix contains malware, viruses, rats, token loggers, or any other malicious code — even with fabricated "evidence."</div>
+            </div>
+          </div>
+          <div class="rule-note">This rule protects Ronix's reputation and user trust. Fabricated virus scans, fake security reports, and manipulated screenshots are all covered. If a user has genuine security concerns, direct them to report through proper channels.</div>
+        </div>
+
+        <div class="rule-card ban" data-keywords="malicious script promotion advertising distributing tools harm users steal data token loggers ip grabbers rats keyloggers ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">BAN</span>
+              <div class="rule-title">Malicious script promotion — advertising, distributing, or promoting scripts, tools, or services designed to harm users, steal data, compromise accounts, or perform any malicious action.</div>
+            </div>
+          </div>
+          <div class="rule-note">This includes token loggers, IP grabbers, RATs, keyloggers, cryptominers, and any payload disguised as a legitimate tool. Also covers promoting known malicious communities or services. Report the content to Discord Trust & Safety after banning.</div>
+        </div>
+
+        <div class="rule-card ban" data-keywords="doxxing sharing private information personal addresses phone numbers photos ip addresses school workplace ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">BAN</span>
+              <div class="rule-title">Doxxing / sharing private information — posting, threatening to post, or distributing any personal or private information about another person, regardless of whether the information is real or fabricated.</div>
+            </div>
+          </div>
+          <div class="rule-note">This includes real names, addresses, phone numbers, photos, IP addresses, school/workplace info, and social media linked to real identities. Even fake doxxes create a climate of fear. Report serious cases to Discord Trust & Safety and potentially law enforcement.</div>
+        </div>
+
+        <div class="rule-card ban" data-keywords="promoting self-harm encouraging glorifying instructing suicide self-destructive behavior ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">BAN</span>
+              <div class="rule-title">Promoting self-harm — encouraging, glorifying, instructing, or promoting self-harm, suicide, or self-destructive behavior toward any individual or in general.</div>
+            </div>
+          </div>
+          <div class="rule-note">This is taken extremely seriously. It includes telling someone to harm themselves (even "jokingly"), sharing methods, or glorifying self-harm. If you believe someone is in genuine danger, contact Discord Trust & Safety and provide crisis resources. Ban the person encouraging the harm immediately.</div>
+        </div>
+
+        <div class="rule-card ban" data-keywords="underage users under 13 age discord tos terms of service ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">BAN</span>
+              <div class="rule-title">Underage users (under 13) — any user who clearly states, implies with evidence, or is confirmed to be under the age of 13, violating both Ronix rules and Discord's Terms of Service.</div>
+            </div>
+          </div>
+          <div class="rule-note">Discord requires all users to be at least 13 years old (or older depending on jurisdiction). If a user states their age as under 13, ban them immediately. Do not interrogate users about their age proactively, but act on clear statements. Report the account to Discord Trust & Safety.</div>
+        </div>
+
+        <div class="rule-card ban" data-keywords="account service data trading repeat offense second offense buy sell trade broker 3d mute permanent ban">
+          <div class="rule-card-top">
+            <div class="rule-emoji ban">🚫</div>
+            <div class="rule-main">
+              <span class="rule-action-tag ban">BAN</span>
+              <div class="rule-title">Account/service/data trading (repeat offense) — second offense of attempting to buy, sell, trade, or broker accounts, services, or data after receiving a prior mute.</div>
+            </div>
+          </div>
+          <div class="rule-note">The first offense results in a 3-day mute. Any subsequent attempt is an immediate permanent ban. This escalation reflects the serious security risk these transactions pose to the community.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ ESCALATION ══════════ -->
+    <section class="section escalation" id="escalation">
+      <div class="section-header">
+        <div class="section-badge escalation">🔄 Escalation</div>
+        <h2 class="section-title">Reoccurrences & Escalation</h2>
+        <span class="section-count">Escalation table</span>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        <table class="escalation-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Occurrence</th>
+              <th>Action</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="esc-rule">AutoMod Bypass ×2</div></td>
+              <td><span class="esc-tag escalation">2nd offense</span></td>
+              <td><strong style="color:var(--mute30-color)">2h Mute</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Duration doubles from the initial 30-minute mute. The user has already been warned once.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">AutoMod Bypass ×3</div></td>
+              <td><span class="esc-tag escalation">3rd offense</span></td>
+              <td><strong style="color:var(--mute1h-color)">24h Mute</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Pattern of deliberate circumvention. Document each incident. Consider escalating if behavior continues.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">Spam / Flood ×2</div></td>
+              <td><span class="esc-tag escalation">2nd offense</span></td>
+              <td><strong style="color:var(--mute1h-color)">2h Mute</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Escalated from initial 30m. Prior mute must be logged and referenced.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">Spam / Flood ×3</div></td>
+              <td><span class="esc-tag escalation">3rd offense</span></td>
+              <td><strong style="color:var(--mute1d-color)">24h Mute</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Persistent disruption. Longer mute warranted. Note the pattern in the mod log.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">Disrespect (Staff) ×2</div></td>
+              <td><span class="esc-tag escalation">2nd offense</span></td>
+              <td><strong style="color:var(--mute1d-color)">24h Mute</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Escalated from 1h. Notify senior staff. Keep evidence of both offenses.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">Disrespect (Staff) ×3</div></td>
+              <td><span class="esc-tag escalation">3rd offense</span></td>
+              <td><strong style="color:var(--kick-color)">Kick</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Repeated targeted behavior toward staff. Kick with explanation. If rejoin and continue — ban.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">N Word (Standard) ×2</div></td>
+              <td><span class="esc-tag escalation">2nd offense</span></td>
+              <td><strong style="color:var(--ban-color)">7d Mute</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Significant escalation. Document with screenshots. Senior staff should review.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">N Word (Standard) ×3</div></td>
+              <td><span class="esc-tag escalation">3rd offense</span></td>
+              <td><strong style="color:var(--ban-color)">Permanent Ban</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Exhausted all leniency. No further discussion required. Log everything.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">Self-Promotion ×2</div></td>
+              <td><span class="esc-tag escalation">2nd offense</span></td>
+              <td><strong style="color:var(--mute1d-color)">7d Mute</strong></td>
+              <td style="color:var(--muted);font-size:12px;">Escalated from 3d. Clear disregard for rules. Document channel and content.</td>
+            </tr>
+            <tr>
+              <td><div class="esc-rule">Account Trading ×2</div></td>
+              <td><span class="esc-tag escalation">2nd offense</span></td>
+              <td><strong style="color:var(--ban-color)">Permanent Ban</strong></td>
+              <td style="color:var(--muted);font-size:12px;">No further tolerance. Security risk to community. Permanent ban immediately.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══════════ TONE OF VOICE ══════════ -->
+    <section class="section" id="tov">
+      <div class="section-header">
+        <div class="section-badge" style="background:rgba(255,255,255,0.05);color:var(--text);border-color:var(--border);">💬 Communication</div>
+        <h2 class="section-title">Tone of Voice</h2>
+      </div>
+      <div class="tov-grid">
+        <div class="tov-card">
+          <div class="tov-label">Be Professional</div>
+          <div class="tov-text">Maintain a calm, respectful tone in all moderation messages — even when the user is hostile. Your response reflects on the entire staff team.</div>
+        </div>
+        <div class="tov-card">
+          <div class="tov-label">Be Clear</div>
+          <div class="tov-text">State the rule that was broken and the action taken. Avoid vague language. Members should understand exactly why they were moderated.</div>
+        </div>
+        <div class="tov-card">
+          <div class="tov-label">Be Consistent</div>
+          <div class="tov-text">Apply rules the same way for every member regardless of their history, friendships, or status in the community. Inconsistency erodes trust.</div>
+        </div>
+        <div class="tov-card">
+          <div class="tov-label">Use Judgment</div>
+          <div class="tov-text">Rules provide a framework, not a script. Context matters. When in doubt, discuss with a senior staff member before acting.</div>
+        </div>
+        <div class="tov-card">
+          <div class="tov-label">Document Everything</div>
+          <div class="tov-text">Always screenshot evidence before taking action. Log every moderation action in the appropriate channel with context and timestamps.</div>
+        </div>
+        <div class="tov-card">
+          <div class="tov-label">Escalate When Needed</div>
+          <div class="tov-text">If a situation is outside your scope, escalating it isn't weakness — it's professionalism. Senior staff exist for a reason. Use them.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ AI ASSISTANT ══════════ -->
+    <section class="section" id="ai-assistant">
+      <div class="section-header">
+        <div class="section-badge" style="background:rgba(167,139,250,0.1);color:#a78bfa;border-color:rgba(167,139,250,0.3);">✦ AI</div>
+        <h2 class="section-title">Staff AI Assistant</h2>
+      </div>
+
+      <div style="
+        background: linear-gradient(135deg, rgba(167,139,250,0.06) 0%, rgba(139,92,246,0.04) 100%);
+        border: 1px solid rgba(167,139,250,0.2);
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+      ">
+        <!-- Header bar -->
+        <div style="
+          padding: 28px 32px 24px;
+          border-bottom: 1px solid rgba(167,139,250,0.12);
+          display: flex; align-items: center; gap: 16px;
+        ">
+          <div style="
+            width: 44px; height: 44px; border-radius: 12px;
+            background: rgba(167,139,250,0.15);
+            border: 1px solid rgba(167,139,250,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+          ">✦</div>
+          <div>
+            <div style="font-size: 16px; font-weight: 700; color: #fff; letter-spacing: -0.02em;">Ronix AI</div>
+            <div style="font-size: 13px; color: #a78bfa; margin-top: 2px;">Ask anything about rules, moderation, or policy</div>
+          </div>
+          <div style="
+            margin-left: auto;
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; color: #a78bfa;
+            background: rgba(167,139,250,0.1);
+            border: 1px solid rgba(167,139,250,0.2);
+            padding: 5px 12px; border-radius: 100px;
+          ">
+            <span style="width:6px;height:6px;background:#a78bfa;border-radius:50%;display:inline-block;"></span>
+            Online
+          </div>
+        </div>
+
+        <!-- Iframe embed -->
+        <div style="padding: 0; background: #fff; position: relative;">
+          <div id="ai-loading" style="
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #888; font-size: 14px; font-family: Inter, sans-serif; gap: 12px;
+            pointer-events: none; z-index: 1;
+          ">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#a78bfa" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.847a4.5 4.5 0 003.09 3.09L15.75 12l-2.847.813a4.5 4.5 0 00-3.09 3.09z"/>
+            </svg>
+            Loading Ronix AI…
+          </div>
+          <iframe
+            id="ai-iframe"
+            src="https://app.dante-ai.com/embed/?kb_id=ee7b1487-346a-451c-893d-92f943fc8b10&token=c8b726e5-f7e2-4eb6-ac81-0086c2a8d989"
+            allow="clipboard-write; clipboard-read; *; microphone *"
+            width="100%"
+            height="680"
+            frameborder="0"
+            style="display:block; position:relative; z-index:2;"
+            onload="document.getElementById('ai-loading').style.display='none';"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Ronix Staff Guidelines &mdash; For internal use only. All actions should be logged in the appropriate moderation channels.
+  </footer>
+</div>
+
+<script>
+  // ─── Enter ───
+  function enterApp() {
+    const landing = document.getElementById('landing');
+    const app = document.getElementById('app');
+    landing.classList.add('hidden');
+    setTimeout(() => {
+      landing.style.display = 'none';
+      app.classList.add('visible');
+      initObserver();
+    }, 600);
+  }
+
+  // ─── Scroll reveal ───
+  function initObserver() {
+    const cards = document.querySelectorAll('.rule-card, .tov-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    cards.forEach(c => observer.observe(c));
+  }
+
+  // ─── Active nav on scroll ───
+  const sections = document.querySelectorAll('section[id]');
+  const navPills = document.querySelectorAll('.nav-pill[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navPills.forEach(pill => {
+      pill.classList.toggle('active', pill.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ─── Fuzzy Search ───
+  const allRules = [];
+  let cardIdx = 0;
+  document.querySelectorAll('.rule-card').forEach(card => {
+    // Give every card a stable unique ID for direct navigation
+    card.id = 'rule-card-' + (cardIdx++);
+    const keywords = (card.dataset.keywords || '').toLowerCase();
+    const title = card.querySelector('.rule-title')?.textContent || '';
+    const note = card.querySelector('.rule-note')?.textContent || '';
+    const tag = card.querySelector('.rule-action-tag')?.textContent || '';
+    const section = card.closest('section');
+    const sectionTitle = section?.querySelector('.section-title')?.textContent || '';
+    const sectionClass = section ? [...section.classList].find(c => ['warn','mute30','mute1h','mute1d','kick','ban','escalation'].includes(c)) || '' : '';
+    const color = getColor(sectionClass);
+    allRules.push({ card, keywords, title, note, tag, sectionTitle, sectionClass, color });
+  });
+
+  function getColor(cls) {
+    const map = {
+      warn: '#f59e0b', mute30: '#8b5cf6', mute1h: '#3b82f6',
+      mute1d: '#06b6d4', kick: '#f97316', ban: '#ef4444', escalation: '#10b981'
+    };
+    return map[cls] || '#71717a';
+  }
+
+  function fuzzyScore(query, text) {
+    query = query.toLowerCase(); text = text.toLowerCase();
+    if (text.includes(query)) return 100;
+    const words = query.split(/\s+/);
+    let score = 0;
+    words.forEach(w => { if (w.length > 2 && text.includes(w)) score += 30; });
+    // character-level fuzzy
+    let qi = 0;
+    for (let i = 0; i < text.length && qi < query.length; i++) {
+      if (text[i] === query[qi]) qi++;
+    }
+    score += Math.floor((qi / query.length) * 40);
+    return score;
+  }
+
+  const input = document.getElementById('searchInput');
+  const results = document.getElementById('searchResults');
+  const searchWrap = input.closest('.search-wrap');
+  const noResults = document.getElementById('noResults');
+  let searchTimeout = null;
+
+  input.addEventListener('input', () => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(doSearch, 180);
+  });
+
+  input.addEventListener('focus', () => {
+    if (input.value.trim()) doSearch();
+  });
+
+  // Close when clicking anywhere outside the search box
+  document.addEventListener('mousedown', (e) => {
+    if (!searchWrap.contains(e.target)) closeSearch();
+  });
+
+  function doSearch() {
+    const q = input.value.trim();
+    if (!q) { closeSearch(); return; }
+
+    const scored = allRules.map(r => ({
+      ...r,
+      score: Math.max(
+        fuzzyScore(q, r.title),
+        fuzzyScore(q, r.keywords),
+        fuzzyScore(q, r.note),
+        fuzzyScore(q, r.sectionTitle)
+      )
+    })).filter(r => r.score > 10).sort((a,b) => b.score - a.score).slice(0, 7);
+
+    results.innerHTML = '';
+    if (scored.length === 0) {
+      results.innerHTML = '<div class="search-empty">No results found for "<strong>' + escHtml(q) + '</strong>"</div>';
+    } else {
+      scored.forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'search-result-item';
+        const snippet = r.note.slice(0, 90) + (r.note.length > 90 ? '…' : '');
+        item.innerHTML = `
+          <div class="search-result-icon" style="background:${r.color}18;color:${r.color}">${getEmoji(r.sectionClass)}</div>
+          <div class="search-result-content">
+            <div class="search-result-title">${escHtml(r.title.slice(0, 80))}${r.title.length > 80 ? '…' : ''}</div>
+            <div class="search-result-meta">${escHtml(r.sectionTitle)} &middot; ${escHtml(r.tag)}</div>
+            <div class="search-result-snippet">${escHtml(snippet)}</div>
+          </div>
+        `;
+        item.addEventListener('mousedown', (e) => {
+          e.preventDefault(); // prevent blur from firing before click
+          const targetCard = r.card;
+          closeSearch();
+          input.value = '';
+          scrollToCard(targetCard);
+        });
+        results.appendChild(item);
+      });
+    }
+
+    results.classList.add('open');
+  }
+
+  function scrollToCard(card) {
+    // Step 1: make every card fully visible RIGHT NOW (no animation delay)
+    document.querySelectorAll('.rule-card, .tov-card').forEach(c => {
+      c.style.opacity = '1';
+      c.style.transform = 'none';
+      c.classList.add('visible');
+    });
+
+    // Step 2: wait for browser to reflow with all cards rendered
+    setTimeout(() => {
+      const headerH = (document.querySelector('header') || {offsetHeight:70}).offsetHeight;
+      const top = card.getBoundingClientRect().top + window.pageYOffset - headerH - 20;
+      window.scrollTo(0, top);
+
+      // Step 3: highlight
+      card.classList.add('highlight');
+      setTimeout(() => card.classList.remove('highlight'), 2500);
+    }, 60);
+  }
+
+  function closeSearch() {
+    results.classList.remove('open');
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function getEmoji(cls) {
+    const map = { warn:'⚠', mute30:'🔇', mute1h:'🔕', mute1d:'⛔', kick:'👢', ban:'🚫', escalation:'🔄' };
+    return map[cls] || '📋';
+  }
+
+  // Close search on Escape
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch(); input.blur(); }});
+</script>
+</body>
+</html>
